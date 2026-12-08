@@ -1,5 +1,9 @@
 # ChangeLog for monad-logger
 
+## Unreleased
+
+* Define `*>`, `<*` and `liftA2` for `LoggingT`, so loops through `*>` (including `forever`, and `>>` under `ReaderT`) run in constant stack
+
 ## 0.3.42
 
 * Forward compatibility with `-Wnoncanonical-monad-instances` becoming an error

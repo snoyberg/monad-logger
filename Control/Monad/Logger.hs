@@ -601,6 +601,17 @@ instance Applicative m => Applicative (LoggingT m) where
                                        (runLoggingT loggerF) loggerFn
                                        <*> (runLoggingT loggerA) loggerFn
     {-# INLINE (<*>) #-}
+    liftA2 f loggerA loggerB = LoggingT $ \loggerFn ->
+                                       liftA2 f ((runLoggingT loggerA) loggerFn) ((runLoggingT loggerB) loggerFn)
+    {-# INLINE liftA2 #-}
+    loggerA *> loggerB = LoggingT $ \loggerFn ->
+                                       (runLoggingT loggerA) loggerFn
+                                       *> (runLoggingT loggerB) loggerFn
+    {-# INLINE (*>) #-}
+    loggerA <* loggerB = LoggingT $ \loggerFn ->
+                                       (runLoggingT loggerA) loggerFn
+                                       <* (runLoggingT loggerB) loggerFn
+    {-# INLINE (<*) #-}
 #endif
 
 -- | @since 0.3.40
